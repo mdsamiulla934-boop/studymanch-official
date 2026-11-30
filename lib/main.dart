@@ -14,7 +14,7 @@ import 'package:intl/intl.dart';
 
 // Default Admin Credentials (Can also be changed inside Admin Panel)
 const String DEFAULT_ADMIN_MOBILE = "7050964146";
-const String DEFAULT_ADMIN_PASS = "Sami@932";
+const String DEFAULT_ADMIN_PASS = "Mdsamiulla@932";
 const String DEFAULT_ADMIN_PIN = "MD964146";
 
 void main() async {
