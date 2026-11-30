@@ -1,4 +1,4 @@
-name: Build StudyManch Official Flutter APK
+name: Build StudyManch (Normal APK + Play Store AAB)
 
 on:
   push:
@@ -6,16 +6,15 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-apk:
+  build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
       - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: 'zulu'
           java-version: '17'
 
       - name: Setup Flutter
@@ -24,14 +23,35 @@ jobs:
           flutter-version: '3.24.3'
           channel: 'stable'
 
-      - name: Get Flutter Dependencies
+      - name: Generate Release Keystore & Signing Config
+        run: |
+          keytool -genkey -v -keystore android/app/studymanch-release.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias studymanch \
+            -storepass StudyManch@2026 -keypass StudyManch@2026 \
+            -dname "CN=Md Samiulla, OU=StudyManch, O=StudyManch, L=Patna, S=Bihar, C=IN"
+
+          cat << 'EOF' > android/key.properties
+          storePassword=StudyManch@2026
+          keyPassword=StudyManch@2026
+          keyAlias=studymanch
+          storeFile=studymanch-release.jks
+          EOF
+
+      - name: Install Dependencies
         run: flutter pub get
 
-      - name: Build Android Release APK
-        run: flutter build apk --release
+      - name: Build Normal Split APK (Small Size ~26MB for WhatsApp)
+        run: flutter build apk --release --split-per-abi
 
-      - name: Upload StudyManch-Official.apk
+      - name: Build Google Play Store App Bundle (.aab)
+        run: flutter build appbundle --release
+
+      - name: Upload Normal APK, Play Store AAB & Keystore
         uses: actions/upload-artifact@v4
         with:
-          name: StudyManch-Official-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: StudyManch-Release-Files
+          path: |
+            build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
+            build/app/outputs/bundle/release/app-release.aab
+            android/app/studymanch-release.jks
