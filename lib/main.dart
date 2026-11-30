@@ -13,9 +13,9 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:intl/intl.dart';
 
 // Default Admin Credentials (Can also be changed inside Admin Panel)
-const String DEFAULT_ADMIN_MOBILE = "9999999999";
-const String DEFAULT_ADMIN_PASS = "ADMIN3613";
-const String DEFAULT_ADMIN_PIN = "MD3613";
+const String DEFAULT_ADMIN_MOBILE = "7050964146";
+const String DEFAULT_ADMIN_PASS = "Sami@932";
+const String DEFAULT_ADMIN_PIN = "MD964146";
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
