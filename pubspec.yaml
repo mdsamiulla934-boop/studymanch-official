@@ -16,12 +16,12 @@ dependencies:
   image_picker: ^1.1.2
   url_launcher: ^6.3.1
   device_info_plus: ^11.1.0
-  intl: any
+  intl: ^0.19.0
   webview_flutter: ^4.9.0
   file_picker: ^8.1.2
   path_provider: ^2.1.4
   http: ^1.2.2
-  syncfusion_flutter_pdfviewer: any
+  syncfusion_flutter_pdfviewer: ^27.1.58
 
 dev_dependencies:
   flutter_test:
