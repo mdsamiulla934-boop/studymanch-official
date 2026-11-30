@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "423522530737",
+    "project_id": "studymanch786",
+    "storage_bucket": "studymanch786.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:423522530737:android:08f7461ab850dbbb97b990",
+        "android_client_info": {
+          "package_name": "com.studymanch.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAOJ4eL1FtNqK6i0g8Tnawu60taVNv1snQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
