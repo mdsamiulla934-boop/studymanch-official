@@ -17,7 +17,7 @@ import 'package:http/http.dart' as http;
 // ================= PERMANENT ADMIN & BRAND CONFIG =================
 const String ADMIN_MOBILE = "7050964146";
 const String ADMIN_PASS = "Mdsamiulla@932";
-const String DEFAULT_ADMIN_PIN = "MD3613";
+const String DEFAULT_ADMIN_PIN = "MDSami14327";
 const String DEFAULT_YT_URL =
     "https://youtube.com/channel/UCH5h8ark4Ue6FTEf6Ou-iRw?si=HeyLTPcj8X757t5z";
 const String DEFAULT_TG_URL = "https://t.me/studyManchofficial";
